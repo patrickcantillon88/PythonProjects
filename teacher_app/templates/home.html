@@ -1,0 +1,21 @@
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<h1>Teacher Directory</h1>
+<a href="/create">Add New Teacher</a>
+<form method="get" action="/">
+  <input type="text" name="q" placeholder="Search by name or subject" value="{{ query }}">
+  <button type="submit">Search</button>
+</form>
+
+
+<ul>
+  {% for teacher in teachers %}
+    <li>
+      <a href="{{ url_for('read', id=teacher[0]) }}">{{ teacher[1] }} - {{ teacher[2] }}</a>
+      <form action="{{ url_for('delete', id=teacher[0]) }}" method="post" style="display:inline;">
+        <button type="submit">Delete</button>
+      </form>
+    </li>
+  {% endfor %}
+</ul>

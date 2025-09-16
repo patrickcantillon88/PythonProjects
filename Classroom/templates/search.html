@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Authors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Search for an Author</h2>
+    <form method="POST">
+        <input type="text" name="author" placeholder="e.g. Michael Crichton">
+        <input type="submit" value="Search">
+    </form>
+
+    {% if author %}
+        <h3>Results for "{{ author }}":</h3>
+        {% if results and results.docs %}
+            <ul>
+                {% for item in results.docs %}
+                    <li>{{ item.name }} — {{ item.top_work }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No results found.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>

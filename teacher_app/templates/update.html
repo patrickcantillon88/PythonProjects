@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+<h1>Edit Teacher</h1>
+<form method="post">
+  Name: <input name="name" value="{{ teacher[1] }}"><br>
+  Subject: <input name="subject" value="{{ teacher[2] }}"><br>
+  Email: <input name="email" value="{{ teacher[3] }}"><br>
+  <button type="submit">Update</button>
+</form>
